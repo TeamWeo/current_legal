@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Current · Support / 支持</title>
+<style>
+  :root {
+    --bg: #0F1226;
+    --bg2: #131736;
+    --card: rgba(255, 255, 255, 0.045);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text: #EDEFF7;
+    --muted: #A4A9C4;
+    --faint: #6E7494;
+    --accent: #8E7BFF;
+    --accent2: #54D6C8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.4;
+    z-index: 0;
+    pointer-events: none;
+  }
+  body::before {
+    width: 520px; height: 520px;
+    top: -180px; right: -120px;
+    background: radial-gradient(circle at center, rgba(142,123,255,0.55), transparent 70%);
+  }
+  body::after {
+    width: 460px; height: 460px;
+    bottom: -160px; left: -120px;
+    background: radial-gradient(circle at center, rgba(84,214,200,0.4), transparent 70%);
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 72px 24px 96px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px; height: 64px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, var(--accent), var(--accent2));
+    box-shadow: 0 12px 40px rgba(142,123,255,0.35);
+    margin-bottom: 22px;
+  }
+  .logo svg { width: 34px; height: 34px; }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .tagline {
+    max-width: 520px;
+    margin: 18px auto 0;
+    color: var(--text);
+    font-size: 16px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    padding: 34px 32px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .lang-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 20px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(84,214,200,0.25);
+  }
+
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 26px 0 12px;
+    letter-spacing: -0.01em;
+  }
+  h2:first-of-type { margin-top: 0; }
+
+  p {
+    color: var(--muted);
+    font-size: 15.5px;
+    margin-bottom: 12px;
+  }
+
+  .tips {
+    list-style: none;
+    margin: 4px 0 8px;
+  }
+  .tips li {
+    color: var(--muted);
+    font-size: 15.5px;
+    padding: 10px 0 10px 34px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .tips li:last-child { border-bottom: none; }
+  .tips li::before {
+    content: "";
+    position: absolute;
+    left: 6px; top: 18px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+  }
+  .tips li b {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .contact-box {
+    text-align: center;
+    padding: 30px;
+  }
+  .contact-box a.mail {
+    display: inline-block;
+    margin: 14px 0 4px;
+    padding: 12px 28px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #0F1226;
+    font-weight: 600;
+    font-size: 15.5px;
+    text-decoration: none;
+    border: none;
+    box-shadow: 0 10px 30px rgba(142,123,255,0.3);
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .contact-box a.mail:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 36px rgba(142,123,255,0.42);
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(142,123,255,0.3);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  a:hover { color: #B3A6FF; border-color: rgba(142,123,255,0.6); }
+  .contact-box a.mail { border-bottom: none; }
+
+  footer {
+    text-align: center;
+    margin-top: 48px;
+    color: var(--faint);
+    font-size: 13px;
+  }
+  footer .nav { margin-bottom: 16px; }
+  footer .nav a { margin: 0 12px; font-size: 14px; }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 52px 18px 72px; }
+    .card { padding: 26px 22px; border-radius: 18px; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="9" stroke="white" stroke-width="1.8"/>
+          <path d="M12 7v5l3.2 2" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1>Current</h1>
+      <div class="subtitle">Support · 支持</div>
+      <p class="tagline">A beautifully minimal day-timeline to-do app.<br>一个极简好看的「一日时间轴」待办 app。</p>
+    </header>
+
+    <!-- English -->
+    <section class="card">
+      <span class="lang-tag">English</span>
+
+      <h2>What is Current</h2>
+      <p>Current lays out your day's tasks along a single timeline, so you can see the rhythm of your day at a glance. Simple, beautiful, and focused on the present.</p>
+
+      <h2>Common actions</h2>
+      <ul class="tips">
+        <li><b>Add a task</b>: Tap the plus button to create a new task.</li>
+        <li><b>Adjust the time</b>: Press and hold a task, then drag to move it along the timeline.</li>
+        <li><b>Switch days</b>: Swipe left or right on the timeline to browse other days.</li>
+        <li><b>Mark as done</b>: Tap the circle before a task to mark it complete.</li>
+        <li><b>Home screen widget</b>: Add Current to your Home Screen for a quick glance at your day.</li>
+        <li><b>iCloud sync</b>: Syncs automatically across your devices via your own iCloud account — no login needed.</li>
+      </ul>
+
+      <h2>Get in touch</h2>
+      <p>Run into a problem, have a suggestion, or just want to say hi? Email us anytime and we'll get back to you as soon as we can.</p>
+    </section>
+
+    <!-- 简体中文 -->
+    <section class="card">
+      <span class="lang-tag">简体中文</span>
+
+      <h2>Current 是什么</h2>
+      <p>Current 把你一天的任务铺在一条时间轴上，让你一眼看清今天的节奏。简单、好看，专注于「现在」。</p>
+
+      <h2>常用操作</h2>
+      <ul class="tips">
+        <li><b>新建任务</b>：点击加号即可添加一个新任务。</li>
+        <li><b>调整时间</b>：长按任务并拖动，就能改变它在时间轴上的位置。</li>
+        <li><b>切换日期</b>：在时间轴上左右滑动，浏览不同的日子。</li>
+        <li><b>标记完成</b>：点击任务前的圆圈，即可标记完成。</li>
+        <li><b>桌面小组件</b>：把 Current 添加到主屏幕，随时一瞥当天安排。</li>
+        <li><b>iCloud 同步</b>：通过你自己的 iCloud 账号在设备间自动同步，无需登录任何账号。</li>
+      </ul>
+
+      <h2>联系我们</h2>
+      <p>遇到问题、有建议，或只是想打个招呼，都欢迎邮件联系。我们会尽快回复。</p>
+    </section>
+
+    <section class="card contact-box">
+      <span class="lang-tag">Contact / 联系</span>
+      <a class="mail" href="mailto:kokohkust@gmail.com">kokohkust@gmail.com</a>
+      <p style="margin-top:12px;font-size:14px;">We'll reply as soon as we can · 我们会尽快回复</p>
+    </section>
+
+    <footer>
+      <div class="nav">
+        <a href="privacy.html">← 隐私政策 / Privacy</a>
+      </div>
+      <div>Current · Made by Hannah / 由 Hannah 开发</div>
+    </footer>
+  </div>
+</body>
+</html>
